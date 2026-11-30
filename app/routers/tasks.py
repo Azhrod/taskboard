@@ -1,5 +1,6 @@
-from fastapi import APIRouter, HTTPException, Path
 from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Path
 
 from app.schemas import Task, TaskCreate, TaskUpdate
 
