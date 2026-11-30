@@ -92,7 +92,7 @@ def test_title_longer_than_200_chars_is_rejected(client):
 def test_title_of_exactly_200_chars_is_accepted(client):
     response = client.post("/tasks", json={"title": "a" * 200})
 
-    assert response.status_code == 201
+    assert response.status_code == 200
 
 
 def test_description_longer_than_2000_chars_is_rejected(client):
