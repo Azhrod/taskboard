@@ -44,6 +44,18 @@ The API is available at http://127.0.0.1:8000 and the interactive documentation 
 python -m pytest -v
 ```
 
+## Validation rules
+
+Invalid input is rejected with `422 Unprocessable Entity`.
+
+| Field | Rule |
+| --- | --- |
+| `title` | Required on create, trimmed, 1–200 characters, never `null` |
+| `description` | Optional, at most 2,000 characters |
+| `status` | One of `todo`, `in_progress`, `done`; defaults to `todo`; never `null` |
+| Unknown fields (e.g. `id`, `owner`) | Rejected, so a client cannot set server-side fields |
+| `task_id` (path) | Positive integer; `422` if not, `404` if the task does not exist |
+
 ## Environment variables
 
 Copy `.env.example` to `.env` and fill in your own values:
@@ -78,11 +90,12 @@ Never commit `.env`: it is listed in `.gitignore`. Only `.env.example`, which co
 taskboard/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py            # FastAPI application and health check
-│   ├── schemas.py         # Pydantic models
+│   ├── main.py
+│   ├── schemas.py
 │   └── routers/
 │       ├── __init__.py
-│       └── tasks.py       # /tasks endpoints
+│       ├── conftest.py
+│       └── tasks.py
 ├── tests/
 │   ├── __init__.py
 │   └── test_tasks.py
