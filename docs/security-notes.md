@@ -1,0 +1,11 @@
+# TaskBoard — initial security notes
+
+| Question | Our answer |
+| --- | --- |
+| What data does the application handle? | Tasks: ID, title, description and status, stored in memory. No personal data yet; users and task owners will come later with authentication and a database. |
+| Who should be able to create, update or delete a task? | Not defined yet. Today there is no authentication: anyone who can reach the API can create, modify or delete any task. In the future, only authenticated users, and only the owner of a task, should be able to modify or delete it. |
+| Which inputs come from users? | The JSON body of `POST /tasks` and `PATCH /tasks/{task_id}` (`title`, `description`, `status`) and the `task_id` path parameter. |
+| What abuses are possible today? | Deleting or modifying other people's tasks (no authentication or authorisation), enumerating tasks by trying IDs 1, 2, 3..., flooding the in-memory store with many tasks until memory runs out (no rate limiting or quota), sending very large request bodies. |
+| What secrets could appear in this project later? | Database password (`DATABASE_URL`), `SECRET_KEY`, API tokens, cloud credentials, private keys (`.pem`, `.key`). |
+| Which controls already exist, and which test proves each? | Schema validation on every input: status (`test_invalid_status_is_rejected`), blank title (`test_blank_title_is_rejected`), null title on update (`test_patch_rejects_null_title`), unknown fields (`test_create_rejects_explicit_id`), non-positive IDs (`test_non_positive_task_id_is_rejected`), max lengths (`test_title_longer_than_200_chars_is_rejected`, `test_description_longer_than_2000_chars_is_rejected`, `test_title_of_exactly_200_chars_is_accepted`). Also: `.gitignore` excluding `.env` and keys, `.env.example` with placeholders only, protected `main` branch (checked manually in checkpoint 0), mandatory peer review on every PR. |
+| What automated control should we add next? | A CI pipeline running the tests on every PR, then SAST (static code analysis), SCA (dependency scanning, with pinned versions in `requirements.txt`), secret scanning, and security gates that block the merge when a check fails. |
