@@ -82,3 +82,20 @@ def test_delete_returns_204_then_get_returns_404(client):
     assert delete_response.status_code == 204
     assert get_response.status_code == 404
 
+
+def test_title_longer_than_200_chars_is_rejected(client):
+    response = client.post("/tasks", json={"title": "a" * 201})
+
+    assert response.status_code == 422
+
+
+def test_title_of_exactly_200_chars_is_accepted(client):
+    response = client.post("/tasks", json={"title": "a" * 200})
+
+    assert response.status_code == 201
+
+
+def test_description_longer_than_2000_chars_is_rejected(client):
+    response = client.post("/tasks", json={"title": "Write report", "description": "a" * 2001})
+
+    assert response.status_code == 422
