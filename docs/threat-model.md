@@ -61,12 +61,12 @@ are anticipated risks associated with the planned architecture.
 
 | ID | Element | STRIDE | Threat | L | I | Risk | Response |
 |----|---------|--------|--------|---|---|------|----------|
-| T1 | TaskBoard API (F1) | S | An unauthenticated client can access every task endpoint, compromising the confidentiality and integrity of task data. | 3 | 3 | 9 | Mitigate: API key authentication with fail-closed behavior (Step 4). |
-| T2 | Tasks DB (F3) | T | An unauthorized client can modify or delete existing tasks through the API, causing data corruption or loss. | 3 | 3 | 9 | Mitigate: authentication and authorization checks. |
-| T3 | F1 - Client to API | D | An attacker can overwhelm the API with excessive requests, making the service unavailable to legitimate users. | 3 | 3 | 9 | Mitigate: rate limiting. |
-| T4 | TaskBoard API | D | An attacker can submit oversized task data if input limits are missing, exhausting server resources and degrading the service. | 3 | 2 | 6 | Mitigate: payload and field size limits. |
+| T1 | TaskBoard API (F1) | S | An unauthenticated client can access every task endpoint, compromising the confidentiality and integrity of task data. | 3 | 3 | 9 | Mitigate: API key authentication with fail-closed behavior (Step 4). See SR-1. |
+| T2 | Tasks DB (F3) | T | An unauthorized client can modify or delete existing tasks through the API, causing data corruption or loss. | 3 | 3 | 9 | Mitigate: authentication and authorization checks. See SR-2. |
+| T3 | F1 - Client to API | D | An attacker can overwhelm the API with excessive requests, making the service unavailable to legitimate users. | 3 | 3 | 9 | Mitigate: rate limiting. See SR-3. |
+| T4 | TaskBoard API | D | An attacker can submit oversized task data if input limits are missing, exhausting server resources and degrading the service. | 3 | 2 | 6 | Mitigate: payload and field size limits. See SR-4. |
 | T6 | GitHub secrets (F7) | I | A malicious workflow could expose future deployment credentials, compromising the deployment environment. | 2 | 3 | 6 | Mitigate: restrict secret access and use protected environments. |
-| T7 | CI runner | E | A malicious CI job could abuse excessive repository permissions to perform unauthorized modifications. | 2 | 3 | 6 | Mitigate: enforce least-privilege workflow permissions and disable unnecessary persisted credentials. |
+| T7 | CI runner | E | A malicious CI job could abuse excessive repository permissions to perform unauthorized modifications. | 2 | 3 | 6 | Mitigate: enforce least-privilege workflow permissions and disable unnecessary persisted credentials. See SR-5. |
 | T8 | F5 - Developer to GitHub repository | T | An attacker controlling a developer's GitHub credentials could introduce unauthorized code into a working branch, compromising repository integrity. | 2 | 3 | 6 | Mitigate: existing branch protection and mandatory PR reviews; enforce MFA and SSH key protection. |
 | T9 | F9 - CI runner to TaskBoard API | T | A compromised delivery chain could deploy an unauthorized application version, compromising the runtime environment. | 2 | 3 | 6 | Mitigate: protected deployments and approval gates. |
 | T10 | Logs (F4) | R | A user could deny deleting a task if no audit record identifies the action, preventing accountability. | 3 | 2 | 6 | Mitigate: audit logging of security-sensitive operations and individual caller identification when supported. |
