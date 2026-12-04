@@ -46,4 +46,40 @@ flowchart LR
 
 ## 2. Threats
 
+- **Likelihood (L):** 1 = rare situation or insider access,
+  2 = requires some access or skill,
+  3 = easily performed by anyone on the Internet.
+- **Impact (I):** 1 = minor annoyance,
+  2 = one user or degraded service,
+  3 = all users' data, secrets or the whole service.
+- **Risk:** L × I.
+- **Response:** Mitigate, Eliminate, Transfer or Accept.
+
+Risk scores take existing security controls into account.
+Threats related to deployment credentials and deployment workflows
+are anticipated risks associated with the planned architecture.
+
+| ID | Element | STRIDE | Threat | L | I | Risk | Response |
+|----|---------|--------|--------|---|---|------|----------|
+| T1 | TaskBoard API (F1) | S | An unauthenticated client can access every task endpoint, compromising the confidentiality and integrity of task data. | 3 | 3 | 9 | Mitigate: API key authentication with fail-closed behavior (Step 4). |
+| T2 | Tasks DB (F3) | T | An unauthorized client can modify or delete existing tasks through the API, causing data corruption or loss. | 3 | 3 | 9 | Mitigate: authentication and authorization checks. |
+| T3 | F1 - Client to API | D | An attacker can overwhelm the API with excessive requests, making the service unavailable to legitimate users. | 3 | 3 | 9 | Mitigate: rate limiting. |
+| T4 | TaskBoard API | D | An attacker can submit oversized task data if input limits are missing, exhausting server resources and degrading the service. | 3 | 2 | 6 | Mitigate: payload and field size limits. |
+| T6 | GitHub secrets (F7) | I | A malicious workflow could expose future deployment credentials, compromising the deployment environment. | 2 | 3 | 6 | Mitigate: restrict secret access and use protected environments. |
+| T7 | CI runner | E | A malicious CI job could abuse excessive repository permissions to perform unauthorized modifications. | 2 | 3 | 6 | Mitigate: enforce least-privilege workflow permissions and disable unnecessary persisted credentials. |
+| T8 | F5 - Developer to GitHub repository | T | An attacker controlling a developer's GitHub credentials could introduce unauthorized code into a working branch, compromising repository integrity. | 2 | 3 | 6 | Mitigate: existing branch protection and mandatory PR reviews; enforce MFA and SSH key protection. |
+| T9 | F9 - CI runner to TaskBoard API | T | A compromised delivery chain could deploy an unauthorized application version, compromising the runtime environment. | 2 | 3 | 6 | Mitigate: protected deployments and approval gates. |
+| T10 | Logs (F4) | R | A user could deny deleting a task if no audit record identifies the action, preventing accountability. | 3 | 2 | 6 | Mitigate: audit logging of security-sensitive operations and individual caller identification when supported. |
+| T12 | F4 - API to Logs | I | A person with access to application logs could read credentials if sensitive request headers are recorded. | 2 | 3 | 6 | Mitigate: redact sensitive headers and restrict log access. |
+| T11 | F2 - API to Client | I | A client could obtain sensitive internal information if API error responses expose implementation details. | 2 | 2 | 4 | Mitigate: sanitized error responses. |
+| T13 | F8 - CI runner to GitHub repository | T | A compromised CI job could produce misleading test reports, reducing confidence in the pipeline's security checks. | 2 | 2 | 4 | Mitigate: protect test and workflow definitions through mandatory reviews and require trusted CI status checks. |
+| T5 | F6 - Repository to CI runner | T | A malicious contributor could introduce harmful workflow changes that go unnoticed during pull request review, compromising the integrity of the CI pipeline. | 1 | 3 | 3 | Mitigate: existing branch protection and mandatory PR reviews; require dedicated approval for workflow changes. |
+| T14 | Tasks DB | D | An unexpected application restart could erase all tasks stored in memory, making previously created tasks unavailable. | 1 | 3 | 3 | Accept: temporary in-memory storage for the lab. |
+
 ## 3. Accepted risks
+
+- **T14 - In-memory data loss (Risk: 3):** This risk is accepted
+  for the current educational prototype because no critical
+  production data is stored and persistent storage is not yet
+  required. It will be reassessed when a persistent database
+  is introduced or before production deployment.
