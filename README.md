@@ -1,6 +1,6 @@
 # TaskBoard
 
-![CI] (https://github.com/Azhrod/taskboard/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Azhrod/taskboard/actions/workflows/ci.yml/badge.svg)
 
 TaskBoard is a small task management REST API built with FastAPI, used as the base project for the DevSecOps course at ESIEE Paris. It exposes CRUD endpoints to create, list, read, update and delete tasks.
 
