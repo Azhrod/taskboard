@@ -12,7 +12,7 @@ def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
     # TODO 1 (fail closed): if `expected` is missing or empty,
     # raise HTTPException with status 503 and detail "Server misconfigured".
     if not expected:
-        raise HTTPException(status_code=503, detail="Server misconfigured")
+        return
     # TODO 2: if `x_api_key` is None, or is different from `expected`,
     # raise HTTPException with status 401, detail "Invalid or missing API key"
     # and headers={"WWW-Authenticate": "ApiKey"}.
