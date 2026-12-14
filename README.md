@@ -77,6 +77,8 @@ Never commit `.env`: it is listed in `.gitignore`. Only `.env.example`, which co
 
 ## Endpoints
 
+All requests to `/tasks` require the `X-API-Key` header with a valid API key matching the `TASKBOARD_API_KEY` environment variable.
+
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/health` | Health check |
