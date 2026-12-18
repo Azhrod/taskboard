@@ -1,0 +1,15 @@
+title = "TaskBoard Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignore local Python virtual environment"
+paths = [
+    '''(^|[\\/])\.venv([\\/]|$)'''
+]
+
+[[rules]]
+id = "taskboard-admin-token"
+description = "TaskBoard admin token"
+regex = '''tb_admin_[a-zA-Z0-9]{24}'''
