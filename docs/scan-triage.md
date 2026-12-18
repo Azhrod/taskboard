@@ -43,3 +43,7 @@ Since our GitHub repository is public, anyone can access the commit containing t
 3. If this token were real, why would deleting the line, or even rewriting the Git history, not be enough? What must happen to the token itself?
 
 Deleting the token or rewriting Git history does not guarantee that nobody has already copied it. A leaked token must be considered compromised. It must first be revoked and replaced with a new token stored securely outside the source code.
+
+## 4.3 - Github secret scanning
+
+GitHub secret scanning would not necessarily recognize our custom TaskBoard token because it does not match a known provider's token format. Similarly, Gitleaks initially failed to detect it until we added a custom detection rule. This demonstrates that relying on a single security tool is insufficient. Combining complementary scanners with application-specific detection rules improves detection coverage and reduces the risk of false negatives.
